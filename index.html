@@ -2,28 +2,109 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的官网</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>自律打卡 · 把自律变成习惯</title>
+    <meta name="description" content="一款安静的习惯打卡应用：今日清单、数据周报、日历回顾、专注计时。深色模式、中英双语、本地数据备份，都为你准备好了。">
+    <meta property="og:title" content="自律打卡 · 把自律变成习惯">
+    <meta property="og:description" content="一款安静的习惯打卡应用：今日清单、数据周报、日历回顾、专注计时。深色模式、中英双语、本地数据备份，都为你准备好了。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:image" content="assets/icons/icon-512.png">
+
+    <!-- PWA 三件套：manifest / 图标 / 双主题 theme-color（工程侧对齐 https://sfile.chatglm.cn/workspace/file/46/46b4cee0ce.json） -->
+    <link rel="manifest" href="https://sfile.chatglm.cn/workspace/file/46/46b4cee0ce.json">
+    <link rel="apple-touch-icon" href="https://sfile.chatglm.cn/workspace/image/63/63f5852f31.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://sfile.chatglm.cn/workspace/image/3d/3d0a96d1d9.png">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#007AFF">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A84FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="自律打卡">
+
     <style>
-        /* 基础样式与 iOS 系统字体 */
+        /* ============================================================
+           设计 token（深浅双主题，浅色为默认，深色走系统或手动覆盖）
+           ============================================================ */
         :root {
-            --ios-bg: #F2F2F7; /* iOS 浅色背景 */
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --text-main: #000000;
-            --text-sub: #8E8E93; /* iOS 次级文字颜色 */
-            --ios-blue: #007AFF; /* iOS 系统蓝 */
+            --bg: #F2F2F7;
+            --card: rgba(255, 255, 255, 0.72);
+            --card-strong: rgba(255, 255, 255, 0.9);
+            --glass: rgba(242, 242, 247, 0.72);
+            --text: #1D1D1F;
+            --text-2: #6E6E73;            /* 次级文字，浅色下 4.5:1+ */
+            --tint: #007AFF;              /* iOS 系统蓝：焦点环 / 小面积强调 */
+            --link: #0066CC;              /* 正文级链接，5:1+ */
+            --btn: #0071E3;               /* 主按钮底色（apple.com 实战蓝） */
+            --btn-text: #FFFFFF;
+            --sep: rgba(60, 60, 67, 0.14);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.07);
+            --shadow-up: 0 2px 8px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1);
+            --ring: rgba(0, 122, 255, 0.55);
+            /* 背景光晕：给毛玻璃提供真实可糊的底层 */
+            --aurora-1: rgba(0, 122, 255, 0.16);
+            --aurora-2: rgba(90, 200, 250, 0.15);
+            --aurora-3: rgba(175, 82, 222, 0.08);
+            --pos: #1D7A37;               /* 徽章绿：文字级对比达标 */
+            --pos-bg: rgba(52, 199, 89, 0.12);
+            --radius: 20px;
+            --radius-lg: 28px;
+            --ease: cubic-bezier(0.2, 0, 0, 1);
         }
 
-        /* 自动适配深色模式 */
         @media (prefers-color-scheme: dark) {
-            :root {
-                --ios-bg: #000000;
-                --card-bg: rgba(28, 28, 30, 0.85);
-                --text-main: #FFFFFF;
-                --text-sub: #98989D;
+            :root:not([data-theme="light"]) {
+                --bg: #000000;
+                --card: rgba(28, 28, 30, 0.72);
+                --card-strong: rgba(28, 28, 30, 0.92);
+                --glass: rgba(14, 14, 16, 0.66);
+                --text: #F5F5F7;
+                --text-2: #A1A1A6;
+                --tint: #0A84FF;
+                --link: #2997FF;
+                --btn: #0071E3;
+                --btn-text: #FFFFFF;
+                --sep: rgba(84, 84, 88, 0.5);
+                --border: rgba(255, 255, 255, 0.14);
+                /* 深色下投影失效：层级改由描边 + 提亮卡面承担 */
+                --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+                --shadow-up: 0 0 0 1px rgba(255, 255, 255, 0.08);
+                --ring: rgba(10, 132, 255, 0.6);
+                --aurora-1: rgba(10, 132, 255, 0.17);
+                --aurora-2: rgba(100, 210, 255, 0.1);
+                --aurora-3: rgba(94, 92, 230, 0.12);
+                --pos: #30D158;
+                --pos-bg: rgba(48, 209, 88, 0.16);
             }
         }
 
+        :root[data-theme="dark"] {
+            --bg: #000000;
+            --card: rgba(28, 28, 30, 0.72);
+            --card-strong: rgba(28, 28, 30, 0.92);
+            --glass: rgba(14, 14, 16, 0.66);
+            --text: #F5F5F7;
+            --text-2: #A1A1A6;
+            --tint: #0A84FF;
+            --link: #2997FF;
+            --btn: #0071E3;
+            --btn-text: #FFFFFF;
+            --sep: rgba(84, 84, 88, 0.5);
+            --border: rgba(255, 255, 255, 0.14);
+            --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+            --shadow-up: 0 0 0 1px rgba(255, 255, 255, 0.08);
+            --ring: rgba(10, 132, 255, 0.6);
+            --aurora-1: rgba(10, 132, 255, 0.17);
+            --aurora-2: rgba(100, 210, 255, 0.1);
+            --aurora-3: rgba(94, 92, 230, 0.12);
+            --pos: #30D158;
+            --pos-bg: rgba(48, 209, 88, 0.16);
+        }
+
+        /* ============================================================
+           基础
+           ============================================================ */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -31,171 +112,1678 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-            background-color: var(--ios-bg);
-            color: var(--text-main);
+            font-family: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC",
+                         "Microsoft YaHei UI", "Microsoft YaHei",
+                         -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.7;               /* 中文正文 1.5–2 倍行距 */
+            -webkit-font-smoothing: antialiased;
+            text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: rgba(0, 122, 255, 0.25);
+        }
+
+        p {
+            max-width: 30em;                /* 中文行长护栏：17–40 字 */
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        /* 焦点态：全站键盘可达 */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--tint);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* 跳转正文链接（键盘用户） */
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -48px;
+            z-index: 100;
+            padding: 10px 16px;
+            background: var(--card-strong);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--link);
+            font-size: 14px;
+            font-weight: 600;
+            transition: top 0.15s var(--ease);
+        }
+
+        .skip-link:focus-visible {
+            top: 12px;
+        }
+
+        /* 背景光晕：固定层，滚动时从玻璃后穿过 */
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(42% 34% at 18% 12%, var(--aurora-1) 0%, transparent 70%),
+                radial-gradient(38% 30% at 82% 28%, var(--aurora-2) 0%, transparent 70%),
+                radial-gradient(46% 36% at 50% 88%, var(--aurora-3) 0%, transparent 70%);
+            transition: background 0.3s var(--ease);
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================================
+           顶部导航：sticky 真毛玻璃
+           ============================================================ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--glass);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            padding-top: max(6px, env(safe-area-inset-top));
+            transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        header.scrolled {
+            background: var(--card-strong);
+            box-shadow: var(--shadow);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 52px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 6px 8px 6px 4px;
+            border-radius: 10px;
+            margin-right: auto;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--tint);
+            display: grid;
+            place-items: center;
+            flex: none;
+        }
+
+        .brand-mark svg {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 10px 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-2);
+            border-radius: 10px;
+            transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: rgba(120, 120, 128, 0.12);
+        }
+
+        .nav-links a[aria-current="true"] {
+            color: var(--tint);
+            font-weight: 600;
+        }
+
+        /* 主题三态切换：跟系统 / 浅色 / 深色 */
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            cursor: pointer;
+            transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(120, 120, 128, 0.12);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.94);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: none;
+        }
+
+        .theme-toggle[data-mode="auto"] .i-auto { display: block; }
+        .theme-toggle[data-mode="light"] .i-light { display: block; }
+        .theme-toggle[data-mode="dark"] .i-dark { display: block; }
+
+        /* 中英切换按钮：复用 theme-toggle pill 形态，文本按钮。
+           双态：中文态=描边空心（显示 EN，邀请切换）；
+           英文态=反色实底（显示 中），标记「当前为 EN」，主题 token 自动翻转 */
+        .lang-toggle {
+            min-width: 44px;
+            height: 44px;
+            padding: 0 10px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease), transform 0.15s var(--ease);
+        }
+
+        .lang-toggle:hover {
+            background: rgba(120, 120, 128, 0.12);
+        }
+
+        .lang-toggle:active {
+            transform: scale(0.94);
+        }
+
+        .lang-toggle[data-lang="en"] {
+            background: var(--text);
+            border-color: var(--text);
+            color: var(--bg);
+        }
+
+        .lang-toggle[data-lang="en"]:hover {
+            background: color-mix(in srgb, var(--text) 84%, var(--bg));
+        }
+
+        html,
+        body {
+            overflow-x: clip;
+        }
+
+        /* ============================================================
+           Hero
+           ============================================================ */
+        .hero {
+            min-height: calc(100vh - 64px);
+            min-height: calc(100svh - 64px);
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 100vh;
-            padding: 24px 16px;
-            transition: background-color 0.3s ease;
-        }
-
-        /* 顶部导航栏 (毛玻璃效果) */
-        header {
-            width: 100%;
-            max-width: 600px;
-            padding: 16px 20px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
+            justify-content: center;
             text-align: center;
-            font-weight: 600;
-            font-size: 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 48px 0 64px;
         }
 
-        /* 主要内容区域 */
-        main {
-            width: 100%;
-            max-width: 600px;
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--link);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-pill::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 7vw, 46px);
+            line-height: 1.3;
+            font-weight: 700;
+            letter-spacing: 0;             /* 中文标题不加负字距 */
+            margin: 20px 0 14px;
+        }
+
+        .hero-sub {
+            color: var(--text-2);
+            font-size: 17px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-cta {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 13px 28px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease),
+                        filter 0.15s var(--ease), background-color 0.15s var(--ease);
+        }
+
+        .btn-primary {
+            background: var(--btn);
+            color: var(--btn-text);
+            box-shadow: 0 6px 18px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--link);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 122, 255, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* 首屏入场：一段式编排，仅此一处 */
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .rise {
+            opacity: 0;
+            animation: riseIn 0.6s var(--ease) forwards;
+        }
+
+        .rise-1 { animation-delay: 0.05s; }
+        .rise-2 { animation-delay: 0.18s; }
+        .rise-3 { animation-delay: 0.31s; }
+        .rise-4 { animation-delay: 0.44s; }
+
+        /* ============================================================
+           区块通用
+           ============================================================ */
+        section {
+            margin-top: clamp(72px, 12vh, 120px);
+            scroll-margin-top: 84px;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(23px, 4.5vw, 30px);
+            line-height: 1.35;
+            font-weight: 700;
+        }
+
+        .section-head p {
+            color: var(--text-2);
+            font-size: 16px;
+            margin: 10px auto 0;
+        }
+
+        .card {
+            background: var(--card);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease),
+                        transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+        }
+
+        /* 在做：三卡，权重分级 */
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr;
             gap: 16px;
         }
 
-        /* iOS 经典卡片 */
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 32px 24px;
-            text-align: center;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 12px;
-        }
-
-        p.subtitle {
-            color: var(--text-sub);
-            font-size: 16px;
-            margin-bottom: 28px;
-            line-height: 1.5;
-        }
-
-        /* iOS 风格按钮 */
-        .btn {
-            display: inline-block;
-            background-color: var(--ios-blue);
-            color: white;
-            font-size: 17px;
-            font-weight: 600;
-            padding: 14px 28px;
-            border-radius: 14px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        /* 按钮按下的反馈动画 */
-        .btn:active {
-            transform: scale(0.96);
-            opacity: 0.8;
-        }
-
-        /* 底部列表项 (模仿 iOS 设置页) */
-        .list-group {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .list-item {
+        .work-card {
+            padding: 28px;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .work-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-up);
+        }
+
+        .work-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--tint);
+            display: grid;
+            place-items: center;
+            flex: none;
+        }
+
+        .work-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .work-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .work-card p {
+            color: var(--text-2);
+            font-size: 15px;
+        }
+
+        .work-foot {
+            margin-top: auto;
+            padding-top: 6px;
+            display: inline-flex;
             align-items: center;
-            padding: 16px 20px;
-            border-bottom: 1px solid rgba(142, 142, 147, 0.2);
-            font-size: 16px;
+            gap: 10px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--link);
+        }
+
+        button.card-link {
+            background: none;
+            border: 0;
+            padding: 0;
+            font-family: inherit;
             cursor: pointer;
-            transition: background 0.1s;
         }
 
-        .list-item:last-child {
-            border-bottom: none;
+        .card-link svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.15s var(--ease);
         }
 
-        .list-item:active {
-            background-color: rgba(142, 142, 147, 0.1);
+        .card-link:hover svg {
+            transform: translate(2px, -2px);
         }
 
-        .list-item .arrow {
-            color: var(--text-sub);
-            font-weight: bold;
+        /* 待补角标：占位链接必须可见标注 */
+        .slot-chip {
+            display: inline-block;
+            padding: 2px 9px;
+            border: 1px dashed var(--text-2);
+            border-radius: 999px;
+            color: var(--text-2);
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
         }
 
-        /* 页脚 */
+        .badge-soon {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: var(--pos-bg);
+            color: var(--pos);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-soon::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* 联系：iOS 设置页风格列表 */
+        .contact-card {
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 14px;
+            min-height: 60px;
+            border-radius: 14px;
+            color: var(--text);
+            transition: background-color 0.15s var(--ease);
+        }
+
+        .contact-row + .contact-row {
+            position: relative;
+        }
+
+        .contact-row + .contact-row::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 62px;
+            right: 14px;
+            height: 1px;
+            background: var(--sep);
+        }
+
+        .contact-row:hover {
+            background: rgba(120, 120, 128, 0.1);
+        }
+
+        .contact-ico {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            flex: none;
+            color: #fff;
+        }
+
+        .contact-ico svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ico-mail { background: #007AFF; }
+        .ico-at { background: #AF52DE; }
+        .ico-msg { background: #34C759; }
+
+        .contact-label {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .contact-meta {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-2);
+            font-size: 15px;
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+
+        .contact-meta svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--text-2);
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ============================================================
+           页脚
+           ============================================================ */
         footer {
-            margin-top: 40px;
-            color: var(--text-sub);
+            margin-top: clamp(72px, 12vh, 120px);
+            padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+            text-align: center;
+            color: var(--text-2);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* 报告：示意数字卡 */
+        .report-card2 {
+            padding: clamp(24px, 4vw, 40px);
+            text-align: center;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .stat {
+            padding: 18px 6px;
+            border-radius: 16px;
+            background: rgba(120, 120, 128, 0.08);
+        }
+
+        .stat b {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: clamp(28px, 6vw, 38px);
+            line-height: 1.1;
+            font-weight: 800;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat > span {
+            display: block;
+            margin-top: 6px;
+            color: var(--text-2);
             font-size: 13px;
             text-align: center;
         }
+
+        /* ============================================================
+           小屏顶栏紧凑化 + 统计行窄屏适配（须位于上述 base 规则之后：
+           同特异性下靠源顺序取胜，V10 层叠教训）
+           ============================================================ */
+        @media (max-width: 480px) {
+            .brand {
+                padding: 6px;
+            }
+
+            .brand-text {
+                display: none;
+            }
+
+            .nav {
+                gap: 6px;
+            }
+
+            .nav-links a {
+                padding: 10px 8px;
+                font-size: 14px;
+            }
+
+            /* 统计行：报告区双层 padding 后内容盒窄（320 视口 ≈230px），
+               EN 长标签/中文 7 字标签 min-content 超轨道会被裁切。
+               minmax(0,1fr) 去掉 min-content 地板，标签自然换行兜底。 */
+            .stat-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .stat {
+                padding: 14px 4px;
+            }
+
+            .stat b {
+                font-size: clamp(24px, 7vw, 30px);
+                gap: 4px;
+            }
+
+            .stat b .slot-chip {
+                font-size: 11px;
+            }
+
+            .stat > span {
+                font-size: 12px;
+            }
+        }
+
+        /* EN 导航更长（Features/Reports）：≤400px 英文态隐藏导航锚点，
+           中文态不受影响（中文标签窄，280px 仍单行不溢出）。
+           页内跳转由 Hero CTA 与滚动兜底。 */
+        @media (max-width: 400px) {
+            html[lang="en"] header nav {
+                display: none;
+            }
+        }
+
+        .report-note {
+            margin: 16px auto 0;
+            color: var(--text-2);
+            font-size: 13px;
+        }
+
+        /* 获取区 */
+        .get-stack {
+            display: grid;
+            gap: 16px;
+        }
+
+        .get-card {
+            padding: clamp(28px, 5vw, 44px);
+            text-align: center;
+        }
+
+        .install-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .install-btn {
+            min-height: 54px;
+            padding: 13px 40px;
+            font-size: 17px;
+        }
+
+        .dl-hint {
+            margin-top: 14px;
+            color: var(--text-2);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .dl-hint strong {
+            color: var(--text-1);
+            font-weight: 600;
+        }
+
+        .version-line {
+            margin-top: 16px;
+            color: var(--text-2);
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* 功能详情弹窗 */
+        .detail-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .detail-overlay[hidden] { display: none; }
+
+        .detail-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+
+        .detail-modal {
+            position: relative;
+            width: min(480px, 100%);
+            max-height: 80vh;
+            overflow: auto;
+            background: var(--card-strong);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: clamp(24px, 5vw, 36px);
+        }
+
+        .detail-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text-2);
+            cursor: pointer;
+        }
+
+        .detail-close:hover { color: var(--text); }
+        .detail-close svg { width: 16px; height: 16px; }
+
+        .detail-modal h3 {
+            margin: 0 0 14px;
+            font-size: 20px;
+            color: var(--text);
+        }
+
+        .detail-modal ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .detail-modal li {
+            position: relative;
+            padding-left: 18px;
+            color: var(--text-2);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .detail-modal li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--link);
+        }
+
+        /* 站内更新日志页 */
+        .page-sheet {
+            width: min(720px, 100%);
+            max-height: 86vh;
+            max-height: 86dvh;
+            overflow: auto;
+        }
+
+        .page-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .page-head h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--text);
+        }
+
+        .page-sub {
+            margin: 0 0 8px;
+            color: var(--text-2);
+            font-size: 14px;
+        }
+
+        .changelog-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 4px 18px;
+            padding: 18px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .changelog-ver {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chip-current {
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--link);
+            color: var(--bg);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .changelog-date {
+            grid-column: 2;
+            color: var(--text-2);
+            font-size: 13px;
+        }
+
+        .changelog-item ul {
+            grid-column: 2;
+            margin: 8px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 6px;
+        }
+
+        .changelog-item li {
+            position: relative;
+            padding-left: 16px;
+            color: var(--text-2);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .changelog-item li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--link);
+        }
+
+        .page-foot {
+            margin-top: 4px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text-2);
+            font-size: 14px;
+        }
+
+        /* ============================================================
+           桌面端 ≥760px：网格与双栏
+           ============================================================ */
+        @media (min-width: 760px) {
+            .nav { min-height: 56px; }
+
+            .work-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* 首卡最强：横跨两列，其余等宽铺满两行 */
+            .work-card:first-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1020px) {
+            .wrap { padding: 0 24px; }
+        }
+
+        /* ============================================================
+           触屏设备性能降级：backdrop-filter 让 Android WebView 在滚动时
+           逐帧重算高斯模糊，是滑动掉帧元凶。卡片去毛玻璃改高不透明
+           实色底（hairline 描边与阴影保留，层次靠明度差补回）；
+           header 面积小开销可控，模糊半径减半并去掉 saturate。
+           触屏判定由 head 内联脚本打 html.touch class（媒体特性在
+           部分 Android WebView 上不可靠）。
+           ============================================================ */
+        html.touch .card {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            background: var(--card-strong);
+        }
+
+        html.touch header {
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ============================================================
+           动效降级
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
+            .rise {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .btn:hover,
+            .work-card:hover,
+            .card-link:hover svg,
+            .theme-toggle:active,
+            .lang-toggle:active,
+            .btn:active {
+                transform: none;
+                transition: none;
+            }
+        }
     </style>
+    <script>
+        /* 触屏检测：仅命中「无悬停 + 粗指针」设备（手机/平板/Android WebView）。
+           不用 ontouchstart 兜底——触屏笔记本会误伤（有鼠标也有触摸屏）。
+           须在首帧渲染前执行，避免毛玻璃闪烁。 */
+        if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+            document.documentElement.classList.add("touch");
+        }
+
+        /* 中英双语词典（UI 层；11 版日志正文保留中文）。
+           挂 window 且置于 head：主题模块 aria 词典化依赖其先于主脚本加载。 */
+        window.I18N = {
+            "meta.title": { zh: "自律打卡 · 把自律变成习惯", en: "自律打卡 · Turn discipline into habit" },
+            "meta.description": { zh: "一款安静的习惯打卡应用：今日清单、数据周报、日历回顾、专注计时。深色模式、中英双语、本地数据备份，都为你准备好了。", en: "A quiet habit check-in app. Small daily wins, visible progress, your data backed up." },
+            "skip-link": { zh: "跳到主要内容", en: "Skip to content" },
+            "footer": { zh: "自律打卡 · 用心构建", en: "自律打卡 · Built with care" },
+            "brand.aria": { zh: "自律打卡 · 返回顶部", en: "自律打卡 · Back to top" },
+            "nav.aria": { zh: "主导航", en: "Main navigation" },
+            "nav.features": { zh: "功能", en: "Features" },
+            "nav.report": { zh: "报告", en: "Reports" },
+            "nav.get": { zh: "获取", en: "Get" },
+            "theme.aria.auto": { zh: "主题：跟随系统", en: "Theme: System" },
+            "theme.aria.light": { zh: "主题：浅色", en: "Theme: Light" },
+            "theme.aria.dark": { zh: "主题：深色", en: "Theme: Dark" },
+            "hero.pill": { zh: "iOS 风格 · 数据可备份", en: "iOS-style · Backups included" },
+            "hero.h1": { zh: "自律，从打卡开始", en: "Discipline starts with one check-in" },
+            "hero.sub": { zh: "一个安静的习惯打卡应用。记录每天的小坚持，把自律变成看得见的进度。", en: "A quiet habit check-in app. Log the small wins daily and watch your consistency add up." },
+            "hero.cta.primary": { zh: "立即获取", en: "Get the app" },
+            "hero.cta.secondary": { zh: "看看功能", en: "See features" },
+            "work.head": { zh: "为自律而生，够用就好", en: "Built for consistency. Nothing extra." },
+            "card.more": { zh: "了解更多", en: "Learn more" },
+            "card1.title": { zh: "习惯打卡", en: "Habits" },
+            "card1.desc": { zh: "今日清单，打勾即完成。定时提醒准时叫你，短期任务和长期项目分开算，进度条实时更新。", en: "Today's list, tick to finish. Reminders on time, short tasks and long-term projects tracked separately, progress updates live." },
+            "card1.more.aria": { zh: "了解更多：习惯打卡（站内详情弹窗）", en: "Learn more: Habits (in-page dialog)" },
+            "card2.title": { zh: "数据报告", en: "Reports" },
+            "card2.desc": { zh: "周报月报一键切换。打卡次数、坚持天数、最长连续，趋势图一眼看懂。", en: "Weekly and monthly views, one tap apart. Check-ins, days on track, longest streak — the trend reads at a glance." },
+            "card2.more.aria": { zh: "了解更多：数据报告（站内详情弹窗）", en: "Learn more: Reports (in-page dialog)" },
+            "card3.title": { zh: "专注计时", en: "Focus timer" },
+            "card3.desc": { zh: "全屏环形计时器，预设时长，给要紧的事留一段不被打扰的时间。", en: "Full-screen ring timer with presets. Keep an undisturbed stretch for what matters." },
+            "card3.more.aria": { zh: "了解更多：专注计时（站内详情弹窗）", en: "Learn more: Focus timer (in-page dialog)" },
+            "card4.title": { zh: "日历回顾", en: "Calendar" },
+            "card4.desc": { zh: "整月打卡一目了然，哪天偷了懒也藏不住。", en: "A whole month at a glance. Missed days have nowhere to hide." },
+            "card4.more.aria": { zh: "了解更多：日历回顾（站内详情弹窗）", en: "Learn more: Calendar (in-page dialog)" },
+            "card5.title": { zh: "细节控", en: "Details, handled" },
+            "card5.desc": { zh: "深色模式、中英双语、自定义背景、数据备份——细节都在设置里。", en: "Dark mode, English UI, custom backgrounds, data backup — all in Settings." },
+            "card5.badge": { zh: "都在设置里", en: "All in Settings" },
+            "report.head": { zh: "坚持，看得见", en: "Progress you can see" },
+            "report.sub": { zh: "根据真实历史记录统计，不注水。", en: "Real stats from your own history. No inflation." },
+            "stat.checkins": { zh: "打卡次数", en: "Check-ins" },
+            "stat.days": { zh: "坚持天数", en: "Days on track" },
+            "stat.streak": { zh: "最长连续天数", en: "Longest streak" },
+            "stat.chip": { zh: "示意", en: "Sample" },
+            "report.note": { zh: "上面是示例数字；装上之后，这里都是你自己的真实记录。", en: "These are sample numbers. Install the app and they become your real record." },
+            "get.head": { zh: "现在开始", en: "Get started" },
+            "get.sub": { zh: "iOS 风格界面，不强制登录，数据备份在你手里。", en: "iOS-style UI. No forced sign-in. Your data stays yours." },
+            "dl.cn.btn": { zh: "Android 下载 · 国内", en: "Android · China" },
+            "dl.cn.aria": { zh: "国内下载自律打卡 APK（提取码 00）", en: "Download APK (China, access code 00)" },
+            "dl.gh.btn": { zh: "GitHub · 海外", en: "GitHub · Global" },
+            "dl.gh.aria": { zh: "海外下载自律打卡 APK（GitHub Releases v1.4.12）", en: "Download APK (GitHub Releases v1.4.12)" },
+            "dl.hint.code": { zh: "提取码 ", en: "Access code " },
+            "dl.hint.misc": { zh: " · APK 10.6 MB · 微信内打开请右上角选浏览器下载", en: " · APK 10.6 MB · In WeChat, use ⋯ → open in browser to download." },
+            "get.version": { zh: "当前版本 v1.4.12 ·", en: "Current version v1.4.12 ·" },
+            "get.changelog.btn": { zh: "更新日志", en: "Changelog" },
+            "get.changelog.aria": { zh: "查看更新日志（站内更新日志页）", en: "View changelog (in-page)" },
+            "contact.email": { zh: "邮箱", en: "Email" },
+            "contact.kuaishou": { zh: "快手", en: "Kuaishou" },
+            "contact.message": { zh: "留言入口", en: "Leave a message" },
+            "detail.close.aria": { zh: "关闭详情", en: "Close details" },
+            "m1.1": { zh: "今日清单，打勾即完成，进度实时更新。", en: "Today's list, tick to finish — progress updates live." },
+            "m1.2": { zh: "每个习惯可设提醒时刻，到点准时通知你。", en: "Set a time for each habit; you'll be notified on the dot." },
+            "m1.3": { zh: "支持重复提醒，短期任务、长期项目分开算。", en: "Repeat reminders supported. Short tasks and long-term projects stay separate." },
+            "m1.4": { zh: "所有记录存在本机，备份随时可导出。", en: "Everything stays on your device, with export anytime." },
+            "m2.1": { zh: "本周、本月一键切换。", en: "This week or this month, one tap." },
+            "m2.2": { zh: "打卡次数、坚持天数、最长连续，三个数字看清状态。", en: "Check-ins, days on track, longest streak — three numbers, whole picture." },
+            "m2.3": { zh: "趋势图直读，坚持一目了然。", en: "The trend chart reads plain: you keep showing up." },
+            "m2.4": { zh: "数据全部来自你的真实记录，不注水。", en: "All numbers come from your real logs. No inflation." },
+            "m3.1": { zh: "全屏环形计时器，剩余时间一眼看清。", en: "Full-screen ring timer; time left reads at a glance." },
+            "m3.2": { zh: "预设专注时长，到点提醒你收尾。", en: "Pick a preset; it nudges you to wrap up when time's up." },
+            "m3.3": { zh: "给要紧的事，留一段不被打扰的时间。", en: "Keep an undisturbed stretch for what matters." },
+            "m4.1": { zh: "整月打卡一目了然。", en: "A whole month at a glance." },
+            "m4.2": { zh: "每天打了几次卡，点击看明细。", en: "Tap any day to see its check-ins." },
+            "m4.3": { zh: "坚持与偷懒，日历上都看得见。", en: "Streaks and slacks both show on the calendar." },
+            "log.head": { zh: "更新日志", en: "Changelog" },
+            "log.sub": { zh: "每个版本都记录在案，说到做到。", en: "Every version on record. We do what we say." },
+            "log.badge": { zh: "当前", en: "Current" },
+            "log.close.aria": { zh: "关闭更新日志", en: "Close changelog" },
+            "log.foot.pre": { zh: "完整原始记录见", en: "Full release notes on" },
+            "log.releases.aria": { zh: "GitHub Releases 页面（新窗口打开）", en: "GitHub Releases (opens in new tab)" }
+        };
+        window.curLang = "zh";
+        try {
+            var __savedLang = localStorage.getItem("i18n-lang");
+            if (__savedLang === "zh" || __savedLang === "en") window.curLang = __savedLang;
+        } catch (e) {}
+
+        /* 词典取值 + 安全文本替换（保留按钮内 svg：只改第一个非空文本节点） */
+        window.i18nText = function (key) {
+            var item = window.I18N[key];
+            return item ? item[window.curLang] : null;
+        };
+        window.i18nSetText = function (el, txt) {
+            var tn = null, nodes = el.childNodes, i;
+            for (i = 0; i < nodes.length; i++) {
+                if (nodes[i].nodeType === 3 && nodes[i].textContent.trim()) { tn = nodes[i]; break; }
+            }
+            if (tn) { tn.textContent = txt; } else { el.textContent = txt; }
+        };
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#features" data-i18n="skip-link">跳到主要内容</a>
+    <div class="aurora" aria-hidden="true"></div>
 
-    <!-- 顶部导航 -->
-    <header>我的官网</header>
-
-    <!-- 主体内容 -->
-    <main>
-        <!-- 欢迎卡片 -->
-        <div class="card">
-            <h1>欢迎来到我的官网</h1>
-            <p class="subtitle">这里是你的专属数字空间。<br>专注于创造美好的事物。</p>
-            <a href="#" class="btn">立即体验</a>
+    <!-- 顶部导航：sticky 毛玻璃 -->
+    <header id="top">
+        <div class="wrap nav">
+            <a class="brand" href="#top" aria-label="自律打卡 · 返回顶部" data-i18n-aria="brand.aria">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span class="brand-text">自律打卡</span>
+            </a>
+            <nav aria-label="主导航" data-i18n-aria="nav.aria">
+                <ul class="nav-links">
+                    <li><a href="#features" data-spy="features" data-i18n="nav.features">功能</a></li>
+                    <li><a href="#report" data-spy="report" data-i18n="nav.report">报告</a></li>
+                    <li><a href="#get" data-spy="get" data-i18n="nav.get">获取</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" type="button" data-mode="auto" aria-label="主题：跟随系统">
+                <svg class="i-auto" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>
+                </svg>
+                <svg class="i-light" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                </svg>
+                <svg class="i-dark" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+                </svg>
+            </button>
+            <button class="lang-toggle" id="langToggle" type="button" data-lang="zh" aria-label="切换到 English">EN</button>
         </div>
+    </header>
 
-        <!-- iOS 风格列表 -->
-        <div class="list-group">
-            <div class="list-item">
-                <span>关于我们</span>
-                <span class="arrow">›</span>
+    <main id="main">
+        <!-- Hero -->
+        <section class="wrap hero" data-section="hero">
+            <span class="hero-pill rise rise-1" data-i18n="hero.pill">iOS 风格 · 数据可备份</span>
+            <h1 class="rise rise-2" data-i18n="hero.h1">自律，从打卡开始</h1>
+            <p class="hero-sub rise rise-3" data-i18n="hero.sub">一个安静的习惯打卡应用。记录每天的小坚持，把自律变成看得见的进度。</p>
+            <div class="hero-cta rise rise-4">
+                <a class="btn btn-primary" href="#get" data-i18n="hero.cta.primary">立即获取</a>
+                <a class="btn btn-secondary" href="#features" data-i18n="hero.cta.secondary">看看功能</a>
             </div>
-            <div class="list-item">
-                <span>产品服务</span>
-                <span class="arrow">›</span>
+        </section>
+
+        <!-- 功能 -->
+        <section id="features" class="wrap" data-section="features" aria-labelledby="features-title">
+            <div class="section-head">
+                <h2 id="features-title" data-i18n="work.head">为自律而生，够用就好</h2>
             </div>
-            <div class="list-item">
-                <span>联系我们</span>
-                <span class="arrow">›</span>
+            <div class="work-grid">
+                <article class="card work-card">
+                    <span class="work-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6.5"/></svg>
+                    </span>
+                    <h3 data-i18n="card1.title">习惯打卡</h3>
+                    <p data-i18n="card1.desc">今日清单，打勾即完成。定时提醒准时叫你，短期任务和长期项目分开算，进度条实时更新。</p>
+                    <div class="work-foot">
+                        <button type="button" class="card-link" data-detail="habit" aria-haspopup="dialog" aria-controls="detail-habit" aria-expanded="false" aria-label="了解更多：习惯打卡（站内详情弹窗）" data-i18n-aria="card1.more.aria" data-i18n="card.more">了解更多
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card work-card">
+                    <span class="work-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+                    </span>
+                    <h3 data-i18n="card2.title">数据报告</h3>
+                    <p data-i18n="card2.desc">周报月报一键切换。打卡次数、坚持天数、最长连续，趋势图一眼看懂。</p>
+                    <div class="work-foot">
+                        <button type="button" class="card-link" data-detail="report" aria-haspopup="dialog" aria-controls="detail-report" aria-expanded="false" aria-label="了解更多：数据报告（站内详情弹窗）" data-i18n-aria="card2.more.aria" data-i18n="card.more">了解更多
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card work-card">
+                    <span class="work-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4"/></svg>
+                    </span>
+                    <h3 data-i18n="card3.title">专注计时</h3>
+                    <p data-i18n="card3.desc">全屏环形计时器，预设时长，给要紧的事留一段不被打扰的时间。</p>
+                    <div class="work-foot">
+                        <button type="button" class="card-link" data-detail="timer" aria-haspopup="dialog" aria-controls="detail-timer" aria-expanded="false" aria-label="了解更多：专注计时（站内详情弹窗）" data-i18n-aria="card3.more.aria" data-i18n="card.more">了解更多
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card work-card">
+                    <span class="work-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                    </span>
+                    <h3 data-i18n="card4.title">日历回顾</h3>
+                    <p data-i18n="card4.desc">整月打卡一目了然，哪天偷了懒也藏不住。</p>
+                    <div class="work-foot">
+                        <button type="button" class="card-link" data-detail="calendar" aria-haspopup="dialog" aria-controls="detail-calendar" aria-expanded="false" aria-label="了解更多：日历回顾（站内详情弹窗）" data-i18n-aria="card4.more.aria" data-i18n="card.more">了解更多
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card work-card">
+                    <span class="work-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M4 21v-6M4 11V3M12 21v-9M12 8V3M20 21v-4M20 13V3M1 15h6M9 8h6M17 17h6"/></svg>
+                    </span>
+                    <h3 data-i18n="card5.title">细节控</h3>
+                    <p data-i18n="card5.desc">深色模式、中英双语、自定义背景、数据备份——细节都在设置里。</p>
+                    <div class="work-foot">
+                        <span class="badge-soon" data-i18n="card5.badge">都在设置里</span>
+                    </div>
+                </article>
             </div>
-        </div>
+        </section>
+
+        <!-- 报告 -->
+        <section id="report" class="wrap" data-section="report" aria-labelledby="report-title">
+            <div class="section-head">
+                <h2 id="report-title" data-i18n="report.head">坚持，看得见</h2>
+                <p data-i18n="report.sub">根据真实历史记录统计，不注水。</p>
+            </div>
+            <div class="card report-card2">
+                <div class="stat-grid">
+                    <div class="stat">
+                        <b>128<span class="slot-chip" aria-hidden="true" data-i18n="stat.chip">示意</span></b>
+                        <span data-i18n="stat.checkins">打卡次数</span>
+                    </div>
+                    <div class="stat">
+                        <b>64<span class="slot-chip" aria-hidden="true" data-i18n="stat.chip">示意</span></b>
+                        <span data-i18n="stat.days">坚持天数</span>
+                    </div>
+                    <div class="stat">
+                        <b>21<span class="slot-chip" aria-hidden="true" data-i18n="stat.chip">示意</span></b>
+                        <span data-i18n="stat.streak">最长连续天数</span>
+                    </div>
+                </div>
+                <p class="report-note" data-i18n="report.note">上面是示例数字；装上之后，这里都是你自己的真实记录。</p>
+            </div>
+        </section>
+
+        <!-- 获取 -->
+        <section id="get" class="wrap" data-section="get" aria-labelledby="get-title">
+            <div class="section-head">
+                <h2 id="get-title" data-i18n="get.head">现在开始</h2>
+                <p data-i18n="get.sub">iOS 风格界面，不强制登录，数据备份在你手里。</p>
+            </div>
+            <div class="get-stack">
+                <div class="card get-card">
+                    <div class="install-row">
+                        <!-- 国内分发：蓝奏云（APK 10.6M，提取码 00）；海外分发：GitHub Releases -->
+                        <a class="btn btn-primary install-btn" href="https://wwblc.lanzouv.com/iFIne4h07mcd" target="_blank" rel="noopener" aria-label="国内下载自律打卡 APK（提取码 00）" data-i18n-aria="dl.cn.aria" data-i18n="dl.cn.btn">Android 下载 · 国内</a>
+                        <a class="btn btn-secondary install-btn" href="https://github.com/ifvm1949/habit-tracker/releases/tag/v1.4.12" target="_blank" rel="noopener" aria-label="海外下载自律打卡 APK（GitHub Releases v1.4.12）" data-i18n-aria="dl.gh.aria" data-i18n="dl.gh.btn">GitHub · 海外</a>
+                    </div>
+                    <p class="dl-hint"><span data-i18n="dl.hint.code">提取码 </span><strong>00</strong><span data-i18n="dl.hint.misc"> · APK 10.6 MB · 微信内打开请右上角选浏览器下载</span></p>
+                    <p class="version-line"><span data-i18n="get.version">当前版本 v1.4.12 ·</span>
+                        <button type="button" class="card-link" data-detail="changelog" aria-haspopup="dialog" aria-controls="detail-changelog" aria-expanded="false" aria-label="查看更新日志（站内更新日志页）" data-i18n-aria="get.changelog.aria" data-i18n="get.changelog.btn">更新日志</button>
+                    </p>
+                </div>
+                <div class="card contact-card">
+                    <a class="contact-row" href="mailto:394732096@qq.com">
+                        <span class="contact-ico ico-mail" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                        </span>
+                        <span class="contact-label" data-i18n="contact.email">邮箱</span>
+                        <span class="contact-meta">394732096@qq.com
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                    <!-- 快手主页：当前为搜索直达；如需个人主页直达链接，把快手 App 分享的 profile 链接发群里即可替换 -->
+                    <a class="contact-row" href="https://www.kuaishou.com/search/video?searchKey=ifv%E8%86%9C" target="_blank" rel="noopener">
+                        <span class="contact-ico ico-at" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+                        </span>
+                        <span class="contact-label" data-i18n="contact.kuaishou">快手</span>
+                        <span class="contact-meta">@ifv膜
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                    <!-- 留言入口：走 QQ 临时会话；后期可换留言表单或其它外链 -->
+                    <a class="contact-row" href="http://wpa.qq.com/msgrd?v=3&amp;uin=3947320960&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+                        <span class="contact-ico ico-msg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        </span>
+                        <span class="contact-label" data-i18n="contact.message">留言入口</span>
+                        <span class="contact-meta">QQ 3947320960
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- 底部版权 -->
+    <!-- 功能详情弹窗（站内实现，保持单文件） -->
+    <div class="detail-overlay" id="detail-habit" role="dialog" aria-modal="true" aria-labelledby="detail-habit-title" hidden>
+        <div class="detail-backdrop" data-close></div>
+        <div class="detail-modal">
+            <button type="button" class="detail-close" aria-label="关闭详情" data-i18n-aria="detail.close.aria" data-close>
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h3 id="detail-habit-title" data-i18n="card1.title">习惯打卡</h3>
+            <ul>
+                <li data-i18n="m1.1">今日清单，打勾即完成，进度实时更新。</li>
+                <li data-i18n="m1.2">每个习惯可设提醒时刻，到点准时通知你。</li>
+                <li data-i18n="m1.3">支持重复提醒，短期任务、长期项目分开算。</li>
+                <li data-i18n="m1.4">所有记录存在本机，备份随时可导出。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="detail-overlay" id="detail-report" role="dialog" aria-modal="true" aria-labelledby="detail-report-title" hidden>
+        <div class="detail-backdrop" data-close></div>
+        <div class="detail-modal">
+            <button type="button" class="detail-close" aria-label="关闭详情" data-i18n-aria="detail.close.aria" data-close>
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h3 id="detail-report-title" data-i18n="card2.title">数据报告</h3>
+            <ul>
+                <li data-i18n="m2.1">本周、本月一键切换。</li>
+                <li data-i18n="m2.2">打卡次数、坚持天数、最长连续，三个数字看清状态。</li>
+                <li data-i18n="m2.3">趋势图直读，坚持一目了然。</li>
+                <li data-i18n="m2.4">数据全部来自你的真实记录，不注水。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="detail-overlay" id="detail-timer" role="dialog" aria-modal="true" aria-labelledby="detail-timer-title" hidden>
+        <div class="detail-backdrop" data-close></div>
+        <div class="detail-modal">
+            <button type="button" class="detail-close" aria-label="关闭详情" data-i18n-aria="detail.close.aria" data-close>
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h3 id="detail-timer-title" data-i18n="card3.title">专注计时</h3>
+            <ul>
+                <li data-i18n="m3.1">全屏环形计时器，剩余时间一眼看清。</li>
+                <li data-i18n="m3.2">预设专注时长，到点提醒你收尾。</li>
+                <li data-i18n="m3.3">给要紧的事，留一段不被打扰的时间。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="detail-overlay" id="detail-calendar" role="dialog" aria-modal="true" aria-labelledby="detail-calendar-title" hidden>
+        <div class="detail-backdrop" data-close></div>
+        <div class="detail-modal">
+            <button type="button" class="detail-close" aria-label="关闭详情" data-i18n-aria="detail.close.aria" data-close>
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h3 id="detail-calendar-title" data-i18n="card4.title">日历回顾</h3>
+            <ul>
+                <li data-i18n="m4.1">整月打卡一目了然。</li>
+                <li data-i18n="m4.2">每天打了几次卡，点击看明细。</li>
+                <li data-i18n="m4.3">坚持与偷懒，日历上都看得见。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="detail-overlay" id="detail-changelog" role="dialog" aria-modal="true" aria-labelledby="detail-changelog-title" hidden>
+        <div class="detail-backdrop" data-close></div>
+        <div class="detail-modal page-sheet">
+            <button type="button" class="detail-close" aria-label="关闭更新日志" data-i18n-aria="log.close.aria" data-close>
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="page-head">
+                <h2 id="detail-changelog-title" data-i18n="log.head">更新日志</h2>
+            </div>
+            <p class="page-sub" data-i18n="log.sub">每个版本都记录在案，说到做到。</p>
+            <div class="changelog-list">
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.12 <span class="chip-current" data-i18n="log.badge">当前</span></span>
+                    <span class="changelog-date">2026-11-22</span>
+                    <ul><li>修复多个问题，功能持续完善，具体以 APP 内为准。</li></ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.10</span>
+                    <span class="changelog-date">2026-11-18</span>
+                    <ul>
+                        <li>长期项目可查看打卡详情。</li>
+                        <li>周报、月报新增详情视图。</li>
+                    </ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.9</span>
+                    <span class="changelog-date">2026-11-14</span>
+                    <ul>
+                        <li>新增用户反馈。</li>
+                        <li>界面与交互逻辑优化。</li>
+                        <li>修复已知 bug。</li>
+                    </ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.8</span>
+                    <span class="changelog-date">2026-11-08</span>
+                    <ul>
+                        <li>新增定时提醒。</li>
+                        <li>新增计时器。</li>
+                        <li>界面优化。</li>
+                    </ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.6</span>
+                    <span class="changelog-date">2026-10-25</span>
+                    <ul><li>修复 bug。</li></ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.3</span>
+                    <span class="changelog-date">2026-10-11</span>
+                    <ul>
+                        <li>修复 bug。</li>
+                        <li>精简冗余代码。</li>
+                    </ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.2</span>
+                    <span class="changelog-date">2026-10-06</span>
+                    <ul>
+                        <li>新增帮助中心。</li>
+                        <li>新增反馈群入口。</li>
+                        <li>新增支持作者入口（自愿）。</li>
+                    </ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.1</span>
+                    <span class="changelog-date">2026-10-04</span>
+                    <ul><li>维护版本，未附更新说明。</li></ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.3.5</span>
+                    <span class="changelog-date">2026-10-01</span>
+                    <ul><li>维护版本，未附更新说明。</li></ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.3.1</span>
+                    <span class="changelog-date">2026-09-25</span>
+                    <ul>
+                        <li>更新多语言支持。</li>
+                        <li>修复部分 bug。</li>
+                    </ul>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.3.0</span>
+                    <span class="changelog-date">2026-09-25</span>
+                    <ul><li>首个公开版本，一个极简的打卡应用。</li></ul>
+                </article>
+            </div>
+            <p class="page-foot"><span data-i18n="log.foot.pre">完整原始记录见</span>
+                <a class="card-link" href="https://github.com/ifvm1949/habit-tracker/releases" target="_blank" rel="noopener" aria-label="GitHub Releases 页面（新窗口打开）" data-i18n-aria="log.releases.aria">GitHub Releases</a>
+            </p>
+        </div>
+    </div>
+
     <footer>
-        &copy; 2024 我的官网. All rights reserved.
+        &copy; <span id="year">2026</span> 自律打卡 · 用心构建
     </footer>
 
+    <script>
+        (function () {
+            "use strict";
+            var root = document.documentElement;
+            var toggle = document.getElementById("themeToggle");
+            var metaLight = document.querySelector('meta[name="theme-color"][media*="light"]');
+            var metaDark = document.querySelector('meta[name="theme-color"][media*="dark"]');
+            var LIGHT_MEDIA = "(prefers-color-scheme: light)";
+            var DARK_MEDIA = "(prefers-color-scheme: dark)";
+            var KEY = "mysite-theme";
+            var MODES = ["auto", "light", "dark"];
+            var LABELS = { auto: "主题：跟随系统", light: "主题：浅色", dark: "主题：深色" };
+
+            /* 主题三态：auto 走系统 + CSS 媒体查询；手动时用 data-theme 覆盖 */
+            function readMode() {
+                var saved = null;
+                try { saved = localStorage.getItem(KEY); } catch (e) {}
+                return MODES.indexOf(saved) > -1 ? saved : "auto";
+            }
+
+            function applyMode(mode) {
+                if (mode === "auto") {
+                    delete root.dataset.theme;
+                    metaLight.media = LIGHT_MEDIA;
+                    metaDark.media = DARK_MEDIA;
+                } else {
+                    root.dataset.theme = mode;
+                    /* 手动覆盖时让「当前生效主题」的 theme-color 生效 */
+                    metaLight.media = mode === "light" ? "all" : "not all";
+                    metaDark.media = mode === "dark" ? "all" : "not all";
+                }
+                toggle.dataset.mode = mode;
+                /* aria 词典化：I18N 已在 head 加载（window 级），随语言切换；fallback 硬编码防未加载 */
+                var __ta = (window.I18N && window.I18N["theme.aria." + mode]) ? window.I18N["theme.aria." + mode][window.curLang || "zh"] : LABELS[mode];
+                toggle.setAttribute("aria-label", __ta);
+            }
+
+            var mode = readMode();
+            applyMode(mode);
+
+            toggle.addEventListener("click", function () {
+                var next = MODES[(MODES.indexOf(readMode()) + 1) % MODES.length];
+                try { localStorage.setItem(KEY, next); } catch (e) {}
+                applyMode(next);
+            });
+
+            /* 版权年份动态生成 */
+            var year = document.getElementById("year");
+            if (year) year.textContent = String(new Date().getFullYear());
+
+            /* 导航滚动高亮 */
+            var links = {};
+            document.querySelectorAll(".nav-links a[data-spy]").forEach(function (a) {
+                links[a.getAttribute("data-spy")] = a;
+            });
+            var current = null;
+            var spy = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var id = entry.target.getAttribute("data-section");
+                    if (current === id) return;
+                    current = id;
+                    Object.keys(links).forEach(function (key) {
+                        if (key === id) {
+                            links[key].setAttribute("aria-current", "true");
+                        } else {
+                            links[key].removeAttribute("aria-current");
+                        }
+                    });
+                });
+            }, { rootMargin: "-40% 0px -55% 0px" });
+            document.querySelectorAll("[data-section]").forEach(function (sec) {
+                spy.observe(sec);
+            });
+
+            /* 顶部玻璃滚动加深 */
+            var header = document.querySelector("header");
+            var ticking = false;
+            window.addEventListener("scroll", function () {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(function () {
+                    header.classList.toggle("scrolled", window.scrollY > 8);
+                    ticking = false;
+                });
+            }, { passive: true });
+
+            /* 功能详情弹窗：开/关、Esc、遮罩点击、焦点归还 */
+            var overlays = document.querySelectorAll(".detail-overlay");
+            var lastTrigger = null;
+
+            function openOverlay(ov, trigger) {
+                lastTrigger = trigger || null;
+                ov.hidden = false;
+                document.body.style.overflow = "hidden";
+                if (lastTrigger) lastTrigger.setAttribute("aria-expanded", "true");
+                var closeBtn = ov.querySelector(".detail-close");
+                if (closeBtn) closeBtn.focus();
+            }
+
+            function closeOverlay(ov) {
+                ov.hidden = true;
+                document.body.style.overflow = "";
+                if (lastTrigger) {
+                    lastTrigger.setAttribute("aria-expanded", "false");
+                    if (typeof lastTrigger.focus === "function") lastTrigger.focus();
+                }
+                lastTrigger = null;
+            }
+
+            document.querySelectorAll("[data-detail]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var ov = document.getElementById("detail-" + btn.getAttribute("data-detail"));
+                    if (ov) openOverlay(ov, btn);
+                });
+            });
+
+            overlays.forEach(function (ov) {
+                ov.querySelectorAll("[data-close]").forEach(function (el) {
+                    el.addEventListener("click", function () { closeOverlay(ov); });
+                });
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key !== "Escape") return;
+                overlays.forEach(function (ov) {
+                    if (!ov.hidden) closeOverlay(ov);
+                });
+            });
+        })();
+
+        /* ============================================================
+           中英双语切换：UI 层（11 版日志正文保留中文）。
+           textContent 原位替换不重建 DOM——滚动位置天然保持。
+           ============================================================ */
+        (function () {
+            "use strict";
+            var LANG_KEY = "i18n-lang";
+
+            function applyLang(lang) {
+                window.curLang = lang;
+                document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+
+                var title = window.i18nText("meta.title");
+                if (title) document.title = title;
+                var md = document.querySelector('meta[name="description"]');
+                if (md && window.i18nText("meta.description")) md.setAttribute("content", window.i18nText("meta.description"));
+                var ogt = document.querySelector('meta[property="og:title"]');
+                if (ogt && title) ogt.setAttribute("content", title);
+                var ogd = document.querySelector('meta[property="og:description"]');
+                if (ogd && window.i18nText("meta.description")) ogd.setAttribute("content", window.i18nText("meta.description"));
+
+                document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                    var txt = window.i18nText(el.getAttribute("data-i18n"));
+                    if (txt !== null) window.i18nSetText(el, txt);
+                });
+                document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+                    var txt = window.i18nText(el.getAttribute("data-i18n-aria"));
+                    if (txt !== null) el.setAttribute("aria-label", txt);
+                });
+
+                /* 主题按钮 aria 随语言刷新（保持当前 mode 不变） */
+                var tt = document.getElementById("themeToggle");
+                if (tt) {
+                    var __mode = tt.getAttribute("data-mode") || "auto";
+                    if (window.I18N["theme.aria." + __mode]) {
+                        tt.setAttribute("aria-label", window.I18N["theme.aria." + __mode][lang]);
+                    }
+                }
+
+                /* 语言按钮互反显示：中文态显示 EN，英文态显示 中 */
+                var lt = document.getElementById("langToggle");
+                if (lt) {
+                    lt.textContent = lang === "zh" ? "EN" : "中";
+                    lt.setAttribute("aria-label", lang === "zh" ? "切换到 English" : "Switch to 中文");
+                    lt.setAttribute("data-lang", lang);
+                }
+
+                try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+            }
+
+            var lt = document.getElementById("langToggle");
+            if (lt) {
+                lt.addEventListener("click", function () {
+                    applyLang(window.curLang === "zh" ? "en" : "zh");
+                });
+            }
+
+            applyLang(window.curLang || "zh");
+        })();
+    </script>
 </body>
 </html>
