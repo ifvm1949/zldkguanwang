@@ -996,15 +996,20 @@
             font-size: 14px;
         }
 
+        /* ============================================================
+           更新日志列表（优化版：全宽排版，避免手机窄屏拥挤）
+           ============================================================ */
         .changelog-item {
             display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 4px 18px;
+            grid-template-columns: 1fr auto;
+            align-items: baseline;
+            gap: 4px 12px;
             padding: 18px 0;
             border-top: 1px solid var(--border);
         }
 
         .changelog-ver {
+            grid-column: 1;
             font-weight: 700;
             font-size: 16px;
             color: var(--text);
@@ -1027,11 +1032,12 @@
             grid-column: 2;
             color: var(--text-2);
             font-size: 13px;
+            text-align: right;
         }
 
         .changelog-item ul {
-            grid-column: 2;
-            margin: 8px 0 0;
+            grid-column: 1 / -1; /* 占据全部宽度 */
+            margin: 10px 0 0;
             padding: 0;
             list-style: none;
             display: grid;
@@ -1055,6 +1061,16 @@
             height: 5px;
             border-radius: 50%;
             background: var(--link);
+        }
+
+        .changelog-note {
+            grid-column: 1 / -1;
+            margin: 10px 0 0;
+            padding-left: 16px;
+            color: var(--text-2);
+            font-size: 14px;
+            font-style: italic;
+            opacity: 0.8;
         }
 
         .page-foot {
@@ -1184,10 +1200,11 @@
             "dl.cn.btn": { zh: "Android 下载 · 国内", en: "Android · China" },
             "dl.cn.aria": { zh: "国内下载自律打卡 APK（提取码 00）", en: "Download APK (China, access code 00)" },
             "dl.gh.btn": { zh: "GitHub · 海外", en: "GitHub · Global" },
-            "dl.gh.aria": { zh: "海外下载自律打卡 APK（GitHub Releases v1.4.12）", en: "Download APK (GitHub Releases v1.4.12)" },
+            "dl.gh.aria": { zh: "海外下载自律打卡 APK（GitHub Releases v1.4.13）", en: "Download APK (GitHub Releases v1.4.13)" },
             "dl.hint.code": { zh: "提取码 ", en: "Access code " },
             "dl.hint.misc": { zh: " · APK 10.6 MB · 微信内打开请右上角选浏览器下载", en: " · APK 10.6 MB · In WeChat, use ⋯ → open in browser to download." },
-            "get.version": { zh: "当前版本 v1.4.12 ·", en: "Current version v1.4.12 ·" },
+            "get.version": { zh: "当前版本 v1.4.13 ·", en: "Current version 
+https://github.com/ifvm1949/habit-tracker/releases/tag/v1.4.13 ·" },
             "get.changelog.btn": { zh: "更新日志", en: "Changelog" },
             "get.changelog.aria": { zh: "查看更新日志（站内更新日志页）", en: "View changelog (in-page)" },
             "contact.email": { zh: "邮箱", en: "Email" },
@@ -1390,11 +1407,11 @@
                 <div class="card get-card">
                     <div class="install-row">
                         <!-- 国内分发：蓝奏云（APK 10.6M，提取码 00）；海外分发：GitHub Releases -->
-                        <a class="btn btn-primary install-btn" href="https://wwblc.lanzouv.com/iFIne4h07mcd" target="_blank" rel="noopener" aria-label="国内下载自律打卡 APK（提取码 00）" data-i18n-aria="dl.cn.aria" data-i18n="dl.cn.btn">Android 下载 · 国内</a>
-                        <a class="btn btn-secondary install-btn" href="https://github.com/ifvm1949/habit-tracker/releases/tag/v1.4.12" target="_blank" rel="noopener" aria-label="海外下载自律打卡 APK（GitHub Releases v1.4.12）" data-i18n-aria="dl.gh.aria" data-i18n="dl.gh.btn">GitHub · 海外</a>
+                        <a class="btn btn-primary install-btn" href="https://wwblc.lanzouv.com/iFftl4jkbd0d" target="_blank" rel="noopener" aria-label="国内下载自律打卡 APK（提取码 00）" data-i18n-aria="dl.cn.aria" data-i18n="dl.cn.btn">Android 下载 · 国内</a>
+                        <a class="btn btn-secondary install-btn" href="https://github.com/ifvm1949/habit-tracker/releases/tag/v1.4.13" target="_blank" rel="noopener" aria-label="海外下载自律打卡 APK（GitHub Releases v1.4.13）" data-i18n-aria="dl.gh.aria" data-i18n="dl.gh.btn">GitHub · 海外</a>
                     </div>
                     <p class="dl-hint"><span data-i18n="dl.hint.code">提取码 </span><strong>00</strong><span data-i18n="dl.hint.misc"> · APK 10.6 MB · 微信内打开请右上角选浏览器下载</span></p>
-                    <p class="version-line"><span data-i18n="get.version">当前版本 v1.4.12 ·</span>
+                    <p class="version-line"><span data-i18n="get.version">当前版本 v1.4.13 ·</span>
                         <button type="button" class="card-link" data-detail="changelog" aria-haspopup="dialog" aria-controls="detail-changelog" aria-expanded="false" aria-label="查看更新日志（站内更新日志页）" data-i18n-aria="get.changelog.aria" data-i18n="get.changelog.btn">更新日志</button>
                     </p>
                 </div>
@@ -1508,7 +1525,18 @@
             <p class="page-sub" data-i18n="log.sub">每个版本都记录在案，说到做到。</p>
             <div class="changelog-list">
                 <article class="changelog-item">
-                    <span class="changelog-ver">v1.4.12 <span class="chip-current" data-i18n="log.badge">当前</span></span>
+                    <span class="changelog-ver">v1.4.13 <span class="chip-current" data-i18n="log.badge">当前</span></span>
+                    <span class="changelog-date">2026-12-13</span>
+                    <ul>
+                        <li>新增定位打卡。</li>
+                        <li>编辑页支持自定义背景。</li>
+                        <li>优化操作手感，去除毛玻璃效果。</li>
+                        <li>数据报告支持保存为周报/月报分享图，可直接存入相册。</li>
+                    </ul>
+                    <p class="changelog-note">希望大家多提意见。</p>
+                </article>
+                <article class="changelog-item">
+                    <span class="changelog-ver">v1.4.12</span>
                     <span class="changelog-date">2026-11-22</span>
                     <ul><li>修复多个问题，功能持续完善，具体以 APP 内为准。</li></ul>
                 </article>
